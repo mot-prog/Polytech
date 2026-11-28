@@ -12,8 +12,6 @@
 
 .directory
 
-# === privacy audit 2026-11-28: keep local-only, never publish ===
-# Personal notes (school accounts, wallet, job notes...)
 Personal/
 
 # DB deliveries containing hardcoded school DB credentials
