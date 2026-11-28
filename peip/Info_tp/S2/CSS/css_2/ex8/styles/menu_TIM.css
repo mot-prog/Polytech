@@ -1,0 +1,72 @@
+.pluslisible{
+  margin-bottom: 10px;
+}
+nav{
+  display: block;
+  background-color: lightgrey;
+  width: 25%;
+  position: fixed;
+  left: -10px;
+}
+body nav~*{
+  display: block;
+  margin-left: 25%;
+}
+
+@media print{
+  nav{
+    display: none;
+  }
+  body nav~*{
+       margin-left: 0px;
+  }
+}
+
+@media (max-width:800px){
+  nav{
+    width: 100%;
+    top: 0px;
+  }
+  nav ul li{
+    display: inline;
+    margin-right: 15px;
+  }
+  body nav~*{
+    margin-left: 0%;
+  }
+  body nav + *{
+    margin-top: 50px;
+  }
+}
+@media (max-width:695px){/*695px plus adapté par rapport à l'affichage du menu*/
+  nav{
+    left: 89%;
+    width: 50%;
+    text-indent: -9999px;
+    line-height: 0px;
+  }
+  nav ul::after {
+    content: "MENU";
+    text-align: left;
+    text-indent: 0;
+    display: block;
+    line-height: initial;
+  }
+  nav ul{
+    padding-left: 10px;
+  }
+  nav:hover{
+    text-indent: initial;
+    line-height: initial;
+    transform: scale(1.1);
+    width: 40%;
+    left: 60%;
+    transition: left 0.5s linear;
+   }
+  nav ul li{
+     display: block;
+  }
+  nav:hover ul::after{
+      display: none;
+  }
+}

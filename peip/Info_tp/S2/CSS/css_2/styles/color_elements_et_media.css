@@ -1,0 +1,53 @@
+div.AL{
+  background-color: yellow;
+}
+div.NM{
+  background-color: cyan;
+}
+div.H{
+  background-color: darksalmon;
+}
+div.ALT{
+  background-color: darkkhaki;
+}
+div.coucheselectrons div{
+  color: rgb(128,0,0);
+}
+div.coucheselectrons div~div{
+  color: rgb(64,0,0);
+  position: relative;
+  bottom: 3px;
+}
+div.coucheselectrons div~div~div{
+  color:rgb(32,0,0);
+  position: relative;
+  bottom:6px;
+}
+
+@media (max-width:1000px){
+  div#tablePeriodique{
+    width: 800px;
+  }
+  div.atome{
+    width: 60px;
+  }
+}
+@media (max-width:800px){
+  div#tablePeriodique{
+    width: 99%;
+  }
+  .electronegativite,.masseatomique,.coucheselectrons{
+    display: none
+  }
+  div.atome div.symbole{
+    font-size: 30px;
+  }
+}
+@media (max-width:600px){
+  div.atome div.symbole,.masseatomique{
+    display: none;
+  }
+  div.atome{
+    height: 60px;
+  }
+}

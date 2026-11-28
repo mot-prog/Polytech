@@ -1,0 +1,20 @@
+<!DOCTYPE html> 
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr" lang="fr">
+
+	<head>
+		<meta charset="UTF-8"/> 
+		<title>METTRE UN TITRE</title>
+		<meta name="author" content="MOI"/>
+		<meta name="keywords" content="immage,exemple,exercice"/>
+	</head>
+	
+	<body>
+        <figure>
+            <img src="/local/moise.terrier.etu/Documents/info/HTML/fichiers-exercices-html/pont-du-gard.jpg" width="800" height="600" 
+            alt="pont du guard"/>
+            <figcaption>Image d'un pont</figcaption>
+        </figure>        
+	</body>
+
+</html>

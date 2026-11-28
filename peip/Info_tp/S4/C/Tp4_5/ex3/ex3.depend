@@ -1,0 +1,11 @@
+# depslib dependency file v1.0
+1741940436 source:d:\groupe25b\bouallegui_terrier\tp4_5\ex2\main.c
+	<stdio.h>
+	<stdlib.h>
+	<math.h>
+
+1742547600 source:d:\groupe25b\bouallegui_terrier\tp4_5\ex3\main.c
+	<stdio.h>
+	<stdlib.h>
+	<math.h>
+

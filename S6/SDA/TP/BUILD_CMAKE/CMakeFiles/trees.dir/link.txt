@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,--dependency-file=CMakeFiles/trees.dir/link.d CMakeFiles/trees.dir/trees.c.o -o trees

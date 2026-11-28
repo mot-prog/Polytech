@@ -1,0 +1,93 @@
+@font-face{
+    font-family: "georgia";
+    src:url("fonts/georgia.ttf");
+}
+
+
+body  {
+	background-image: url("images/carte.png");
+	background-position: center ;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+	background-size: cover;
+	margin: 10px 1%;
+}
+
+
+header {
+	padding : 30px 80px;
+	font-size : 60px;
+	margin-bottom : 30px;
+	background-image: url("images/boussole-header.png");
+	box-shadow: 4px 4px 8px 5px rgb(0, 0, 0);
+	text-shadow: 0px 0px 4px rgba(0, 0, 0, 0.7);
+	color: white;
+}
+
+
+footer {
+	padding : 20px 0px 30px 0px;
+	text-align : center;
+	font-size : 24px;
+	font-style : italic;
+	background-image: url("images/vague-h100.png");
+	background-position: bottom;
+	background-repeat: repeat-x;
+	background-size: auto 30px;
+    background-position: bottom;
+	text-shadow: 0px 0px 10px rgba(0, 0, 255, 1);
+}
+
+h1 {
+	color			: black;	
+
+	font-weight		: bold;
+	font-size		: 24px;
+	margin : 5px 0px;
+	padding : 5px;
+	padding-left: 60px;
+	background-image: url("images/boussole.jpg");
+	background-position: 10px ;
+	background-repeat: no-repeat;
+	background-size: 41px;
+	background-color: rgba(255,255,255,0.5);
+	
+}
+
+
+article {	
+	font-size		: 15px;
+	
+	/* fixe la taille de la marge extérieure dans les 4 directions */
+	margin: 30px;
+	/* fixe la taille de la marge intérieure dans les 4 directions */
+	padding : 10px 10px;
+	color: whitesmoke;
+	text-shadow: 0px 0px 4px rgba(0, 0, 0, 0.8);
+			
+
+}
+
+section {
+	margin : 5px auto;
+	padding : 0px;
+	width : 95%;
+	background-image: url("images/bois.png");
+	background-repeat: repeat;
+	background-size: initial;
+	box-shadow: 0px 0px 20px 5px rgb(0, 0, 0);
+	border-radius: 8px;
+	
+ }
+
+p {
+   text-align:justify;	
+}
+
+a {
+	color : lightgray;
+}
+
+
+/* juste pour visualiser les blocs */
+/* les bordures produites par ces règles sont à désactiver au fur et à mesure de l'exercice */

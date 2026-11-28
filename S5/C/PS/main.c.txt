@@ -1,0 +1,3 @@
+#incldue<stdlib.h>
+int main(){
+return EXIT_SUCESS/EXIT_FAILURE; (améliore la lisibilité du main)

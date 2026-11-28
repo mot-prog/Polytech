@@ -1,0 +1,50 @@
+/*tp5 : getmat.c */
+/*LG 2011/2012 pour IMA 3*/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define N 20
+
+
+// Reads a line on standard input, strips linebreak
+void monfgets(char resu[N])
+{
+  char input[N+2]; 
+  fgets(input,N+2,stdin);
+  strncpy(resu,input,N);
+}
+
+// Reads a text matrix from standard input, and stores result in `t`
+void open_grid(char t[N][N])
+{
+  int i,j;
+  char oneline[N];
+  for (i=0;i<=N-1;i++)
+    {
+      monfgets(oneline);
+      for (j=0;j<=N-1;j++)
+	{
+	  t[i][j]=oneline[j];
+	}
+    }
+  printf("opengrid: matrix initialized\n");
+}
+
+void print_matrix(char t[N][N]) {
+  printf("TODO!\n");
+}
+
+// The rest of your procedures goes here.
+
+int main(){
+  
+  char t[N][N];
+  open_grid(t);
+  imprime_mat(t);
+
+  // The rest of your tests goes here
+  
+  return 0;
+}

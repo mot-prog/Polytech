@@ -1,0 +1,3 @@
+TERRIER Moïse et ROGER Mathurin:
+Toutes les questions ont été traitées sauf la question 15.
+Des modifications ont été faites dans le fichier HTML. Elles sont précisées dans les "//".

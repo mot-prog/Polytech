@@ -1,0 +1,48 @@
+
+h1{
+    background-color: aqua;
+   text-align: center 
+}
+body{
+    background-color: bisque;
+}
+strong{
+    color: brown;
+}
+h2+p{
+    color: #FFFFFF;
+}
+p{
+ font-size: 15px; 
+}
+:link{
+    background-color: yellow
+}
+:visited{
+    color:green
+}
+a:hover{
+    background-color: blue
+
+}
+p:hover{
+    background-color: magenta
+}
+:link{
+  animation-duration: 10s;
+  animation-name:slidein;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes slidein {
+  from {
+    margin-left: 100%;
+    width: 300%;
+  }
+
+  to {
+    margin-left: 0%;
+    width: 100%;
+  }
+}

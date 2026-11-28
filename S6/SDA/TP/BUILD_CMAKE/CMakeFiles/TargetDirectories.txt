@@ -1,0 +1,5 @@
+/home/mot/Documents/Obsidian/Polytech/S6/SDA/TP/BUILD_CMAKE/CMakeFiles/alloc.dir
+/home/mot/Documents/Obsidian/Polytech/S6/SDA/TP/BUILD_CMAKE/CMakeFiles/lists.dir
+/home/mot/Documents/Obsidian/Polytech/S6/SDA/TP/BUILD_CMAKE/CMakeFiles/trees.dir
+/home/mot/Documents/Obsidian/Polytech/S6/SDA/TP/BUILD_CMAKE/CMakeFiles/edit_cache.dir
+/home/mot/Documents/Obsidian/Polytech/S6/SDA/TP/BUILD_CMAKE/CMakeFiles/rebuild_cache.dir

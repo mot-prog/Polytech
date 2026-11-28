@@ -1,0 +1,29 @@
+<!DOCTYPE html> 
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr" lang="fr">
+
+	<head>
+		<meta charset="UTF-8"/> 
+		<title>conversion</title>
+		<meta name="MOI" content="MOI"/>
+		<meta name="JSconv" content="jsconversion"/>
+        <script text="text/javascript" src="conversion.js"></script>
+        
+	</head>
+	
+	<body>
+        <style>
+            span{
+                color: red;
+            }
+        </style>
+        <script> 
+            var temperatureC=window.prompt("donnez une température en °C");
+            document.writeln("Une valeur de température de <span>",temperatureC,"°C</span>, équivaut à une valeur de <span>", conversionf(temperatureC), "°F</span>.<br>");
+            var temperatureF=window.prompt("donnez une température en °F");
+            var temperature = temperatureF.className;
+            document.writeln("Une valeur de température de <span>", temperatureF, "°F</span> équivaut à une valeur de <span>", conversionc(temperatureF), "°C</span>.");
+        </script>
+	</body>
+
+</html>

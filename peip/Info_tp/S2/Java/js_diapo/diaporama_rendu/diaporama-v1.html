@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr" lang="fr">
+
+  <head>
+    <title> Premier diaporama</title>
+    <meta charset="UTF-8" />
+
+    <link href="style/style-diapo.css" type="text/css" rel="stylesheet" />
+
+		<!-- chargements des scripts -->
+	<script src="scripts/tabImages.js"defer></script>
+	<script src="scripts/diapov1.js" defer></script>
+  <script src="scripts/diapov2.js" defer></script>
+
+
+  </head>
+  <body>
+	<div class="diaporama">
+		<img src="images/image.jpg" alt="un diaporama" id="diapo"/>
+	</div>
+  <div id="buttons">
+  <div id="texte"></div>
+  <div id="nom"></div>
+  <button id="start_stop">Lecture/Stop</button>
+  <button id="demarrer">Lecture</button>
+  <button id="arreter">Stop</button>
+  <input type="number" value="3" min="0.2" id="temps" step="0.2"/><span> S</span>
+  <button id="button1">image suivante</button>
+  <button id="button2">image précédente</button>
+  </div>
+  </body>
+</html>

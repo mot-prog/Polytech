@@ -1,0 +1,6 @@
+Etapes de compilation :
+.c -> .s -> .o -> executable
+gcc fichier.c -Wall(si on veut enlever tout les warnings) -o fichier -c (permet de stopper la compilation au .o)
+gcc main.o fichier.0 -o nom -> execute les 2 .o pour inclure fichier.o dans le main.o
+
+

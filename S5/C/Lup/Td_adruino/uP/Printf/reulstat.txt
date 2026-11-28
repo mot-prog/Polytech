@@ -1,0 +1,4 @@
+Integer: 64
+Char: @
+Hexa: 40
+

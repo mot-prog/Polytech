@@ -1,0 +1,31 @@
+POur le créer il faut juste nommer le fichier  "Makefile" 
+run: main
+	./main
+alea.o : alea.c
+	gcc alea.c -Wall -Wextra -0 alea.o -c 
+
+main.o : main.c
+	gcc main.c -Wall -Wextra -0 main.o -c 
+
+main : main.o alea.o
+	gcc main.o alea.o -o main
+
+.PHONY: run
+
+-> make 
+
+automatiser car flm :
+
+make va lire la première instance donc ici 'run'.
+run:main 
+	./main
+%.o: %.c
+	gcc -Wall -Wextra -c -o $@ $< 
+
+main: *.o
+	gcc $^ -o $@
+
+.PHONY: run
+
+
+

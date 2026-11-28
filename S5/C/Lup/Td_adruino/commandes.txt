@@ -1,0 +1,12 @@
+Etapes:
+setup usb : débrancher rebrancher usb -> dmesg | tail -n 40
+1) aller dans le répertoire du fichier qu'on veut executer
+2) make
+3) make upload
+4) avr-objdump -d main -> désassemble le code en assembleur
+5) "commande" > fichier (vim) (ex : avr-objdump -d main > main.assembly)
+6) ctrl f dans vim -> /
+
+minicom -D /dev/ttyACM0 -b 9600 -> lit le code upload sur la carte
+
+vimtutor -> TD pour apprende vim

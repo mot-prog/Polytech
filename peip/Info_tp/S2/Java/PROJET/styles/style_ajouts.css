@@ -1,0 +1,37 @@
+#mascotte{
+    position: absolute;
+    height: 120px;
+    top: 0px;
+    left:0px;
+}
+header{
+    background-image: url("../images/FOOTBALL_Mascotte_OLY_2D_RVB.webp");
+}
+button{
+    position: relative;
+    top:0%;
+    left:44%;
+}
+header img{
+    position: absolute;
+    right:0%;
+    top:0%;
+    height: 120px;
+}
+header button:nth-child(3){
+    border-color: rgb(0, 129, 200);
+}
+header button:nth-child(4){
+    border-color: rgb(0, 0, 0);
+}
+header button:nth-child(5){
+    border-color: rgb(238, 51, 78);
+}
+header button:nth-child(7){
+    border-color: rgb(252, 177, 49);
+    margin-left: 30px;
+}
+header button:nth-child(8){
+    border-color: rgb(0, 166, 81);
+    
+}

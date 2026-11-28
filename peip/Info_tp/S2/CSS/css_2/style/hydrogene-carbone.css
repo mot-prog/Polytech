@@ -1,0 +1,60 @@
+div.atome {
+    width : 60px;
+    height : 80px;
+    margin : 1px 1px;    
+    background-color : rgb(128,128,255);
+    position: relative;
+    display: inline-block;
+}
+
+
+div.atome div.numero {
+    font-size : 16px;
+    font-weight : bold;
+    position: absolute;
+    top: 0%;
+    left: 2%;
+}
+
+div.atome div.electronegativite {
+    font-size : 9px;
+    position: absolute;
+    top: 1%;
+    left: 40%;
+}
+
+div.atome div.coucheselectrons {
+    font-size : 8px;
+    position: absolute;
+    top: 1%;
+    right: 2%;
+}
+
+div.atome div.symbole {
+    font-size: 36px;   
+    font-weight: bold;
+    font-family: sans-serif;
+	text-align: center;
+    position: absolute;
+    top: 20%;
+    width: 100%;
+}
+
+div.atome div.nom {
+    font-style : italic;
+    font-size : 10px;
+    text-align: center;
+    position: absolute;
+    top:65%;
+    width: 100%;
+}
+
+
+div.atome div.masseatomique {
+    font-size : 8px; 
+    position: absolute;
+    bottom: 1%;
+    left: 2%;
+}
+
+    

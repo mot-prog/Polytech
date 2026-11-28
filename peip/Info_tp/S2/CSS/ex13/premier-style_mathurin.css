@@ -1,0 +1,91 @@
+body{
+    text-align: justify;
+    background-image: url("matrix.png");
+    background-size: auto;
+    background-repeat: repeat;
+}
+h1{
+  background-color: black;
+  text-align: center;
+  margin: 10px auto 10px auto;
+  color: whitesmoke;
+  box-shadow: 0px 0px 4px;
+  font-size: 100px
+}
+h1:hover{
+    background-color: green;
+}
+h3{
+    background-color: rgba(0,100,0,0.9);
+    padding-left: 10px;
+    border: 3px solid whitesmoke;
+    color: gold;
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 0px;
+    margin-right: 0px
+}
+ul{
+    color: whitesmoke;
+    font-size: 25px;
+    background-color: black;
+    margin-right: 15px;
+    margin-left: 15px; 
+}
+ul:hover{
+    background-color: green;
+}
+ol{
+    color: whitesmoke;
+    font-size: 25px;
+    background-color: black;
+    margin-right: 1070px;
+    margin-left: 10px; 
+}
+ol:hover{
+    background-color: green;
+}
+strong{
+    color: greenyellow;
+}
+p{
+    font-size: 25px; 
+    margin-left: 15px;
+    margin-right: 30px; 
+    color: whitesmoke;
+    text-align: justify;
+    background-color: black;
+    padding: 5px 10px 5px 10px;  
+}
+
+:visited{
+    color:green
+}
+a:hover{
+    background-color: green;
+
+}
+p:hover{
+    background-color: green;
+}
+figure{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction : column-reverse;
+    flex-wrap : wrap; 
+}
+figure img {
+    border: white thin solid;
+}
+figure figcaption{
+    color:whitesmoke;
+    background-color: black;
+    font-size: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+figure figcaption:hover{
+    background-color: green;
+}

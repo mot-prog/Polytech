@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>horloge_dog.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="exercie-5">Exercie 5</h1>
+<p><u>ORDRE p.244 table 27-7</u> : CKDIV8 CKOUT SUT1 SUT0 CKSEL3 CKSEL2 CKSEL1 CKSEL0</p>
+<h2 id="horloge">Horloge</h2>
+<p><strong>a. Configuration pour un Quartz à 12MHz avec démarrage rapide</strong>
+<u>
+Section 8.3 &quot;Low power Crystal Ocsillator&quot;</u></p>
+<ul>
+<li><strong>Sélection de la fréquence (CKSEL3..1)</strong>
+Dans le Tableau 8-3 (Page 26, source 424), on cherche la plage de fréquence qui inclut 12 MHz.
+$\implies$ <strong>CKSEL3..1 = 111</strong></li>
+<li><strong>Sélection du démarrage rapide (CKSEL0 et SUT1..0)</strong>
+Dans le Tableau 8-4 (Page 27, source 430), on cherche l'option &quot;Crystal Oscillator, fast rising power&quot;.
+$\implies$ <strong>CKSEL0 = 1</strong> et <strong>SUT1..0 = 10</strong></li>
+</ul>
+<p>Donc on a <strong>CKSEL3..0 = 1111</strong>.
+On ne veut pas diviser par 8 (2. tableau 8-3) donc <strong>CKDIV8 = 1</strong>.
+Pas besoins donc <strong>CKOUT = 1</strong>.
+Calcule binaire : 1110 1111
+En Hexadécimale : <strong>0xEF</strong></p>
+<p><strong>b. Configuration pour l'oscillateur RC interne</strong>
+<u>Tableau 8-10 p.30</u>
+POur une fréquence initial de 8MHz, l'oscillateur est calibré pour <strong>CKSEL3..0 = 0010</strong>.</p>
+<p><strong>CKDIV8 = 0 ou 1</strong> en fonction de la fréquance souhaitée.
+<strong>CKOUT = 1</strong>
+<strong>SUT1..0 = 10</strong> &gt; option par défaut (la plus sûr).
+Calcule binaire : 0110 0010 ou 1110 0010
+En Hexadécimale : <strong>0x62</strong> ou <strong>0xE2</strong></p>
+<p>En Hexadécimale : <strong>0xEF</strong></p>
+<h2 id="watchdog">Watchdog</h2>
+<p>Code en parti réalisé avec l'IA mais fonctionnel et compris.</p>
+<pre class="hljs"><code><div><span class="hljs-meta">#<span class="hljs-meta-keyword">include</span> <span class="hljs-meta-string">&lt;avr/io.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-meta-keyword">include</span> <span class="hljs-meta-string">&lt;avr/wdt.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-meta-keyword">include</span> <span class="hljs-meta-string">&lt;util/delay.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-meta-keyword">include</span> <span class="hljs-meta-string">"serial.h"</span></span>
+
+<span class="hljs-comment">// Définition de la LED </span>
+<span class="hljs-meta">#<span class="hljs-meta-keyword">define</span> LED PB5</span>
+
+<span class="hljs-comment">/* * Fonction pour désactiver le Watchdog au démarrage.
+ * C'est CRITIQUE : Après un reset WDT, le WDT reste parfois actif avec 
+ * le délai le plus court (15ms). Si on ne le coupe pas tout de suite, 
+ * le MCU reset en boucle infinie avant d'arriver au main code.
+ */</span>
+<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">wdt_init_safe</span><span class="hljs-params">(<span class="hljs-keyword">void</span>)</span> </span>{
+    MCUSR = <span class="hljs-number">0</span>;      <span class="hljs-comment">// Effacer les drapeaux de reset</span>
+    wdt_disable();  <span class="hljs-comment">// Désactiver le watchdog</span>
+}
+
+<span class="hljs-comment">/*
+ * Fonction pour activer le Watchdog
+ * Paramètre : timeout (ex: WDTO_2S pour 2 secondes)
+ * Voir datasheet Section 10.9.2 pour les bits du registre WDTCSR
+ */</span>
+<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">wdt_start</span><span class="hljs-params">(<span class="hljs-keyword">void</span>)</span> </span>{
+    wdt_enable(WDTO_2S); 
+}
+
+<span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-keyword">void</span>)</span> </span>{
+    <span class="hljs-comment">// 1. Sécurité au démarrage</span>
+    wdt_init_safe();
+
+    serial_init(<span class="hljs-number">9600</span>);
+    DDRB |= (<span class="hljs-number">1</span> &lt;&lt; LED);
+
+    <span class="hljs-comment">// 3. Indication visuelle de démarrage (Mode Normal)</span>
+    <span class="hljs-comment">// À chaque Reset, ce message s'affichera et la LED clignotera.</span>
+    serial_print(<span class="hljs-string">"\n--- DEMARRAGE SYSTEME ---\n"</span>);
+    serial_print(<span class="hljs-string">"Mode Normal : Clignotement LED\n"</span>);
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++) {
+        PORTB &amp;= (<span class="hljs-number">0</span> &lt;&lt; LED);  <span class="hljs-comment">// LED ON</span>
+        _delay_ms(<span class="hljs-number">70</span>);
+        PORTB |= (<span class="hljs-number">1</span> &lt;&lt; LED); <span class="hljs-comment">// LED OFF</span>
+        _delay_ms(<span class="hljs-number">70</span>);
+    }
+    <span class="hljs-comment">//on laisse la LED allumé pour voir qu'on est bloqué</span>
+    PORTB &amp;= (<span class="hljs-number">0</span> &lt;&lt; LED);
+
+    <span class="hljs-comment">// 4. Activation du Watchdog</span>
+    serial_print(<span class="hljs-string">"Activation du Watchdog (Timeout 2 secondes)...\n"</span>);
+    wdt_start();
+
+    <span class="hljs-comment">// 5. Simulation d'un plantage (Mode Anormal)</span>
+    serial_print(<span class="hljs-string">"Simulation de plantage (Boucle infinie sans reset du WDT)\n"</span>);
+    serial_print(<span class="hljs-string">"Attente du RESET automatique...\n"</span>);
+
+    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>) {
+        <span class="hljs-comment">// BOUCLE INFINIE "ANORMALE"</span>
+        <span class="hljs-comment">// Le programme est coincé ici.</span>
+        <span class="hljs-comment">// Comme nous NE faisons PAS appel à wdt_reset(),</span>
+        <span class="hljs-comment">// le compteur du WDT va déborder dans 2 secondes.</span>
+        <span class="hljs-comment">// Le microcontrôleur va subir un RESET matériel.</span>
+    }
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</div></code></pre>
+
+</body>
+</html>

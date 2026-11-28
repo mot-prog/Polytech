@@ -1,0 +1,22 @@
+nav{
+  background-color: lightgrey;
+  width: 260px;
+  position: fixed;
+  left: -10px;
+}
+body{
+  margin-left: 270px;
+}
+
+@media print{
+  nav{
+    display: none;
+  }
+}
+
+@media (max-width:800px){
+  nav{
+    float: top;
+    
+  }
+}

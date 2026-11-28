@@ -1,0 +1,33 @@
+DDRB, PORTB and PINB are three different hardware registers for the same port pins:
+
+DDRx (Data Direction Register) — configures direction:entrée ou sortie
+
+	- bit = 1 → that pin is an output
+	- bit = 0 → that pin is an input
+
+PORTx — output register / pull‑up control: impose une sortie(LED)
+
+	- when pin is configured as output (DDRx bit = 1) PORTx bit = 1 drives the pin high, = 0 drives it low
+
+	- when pin is input (DDRx bit = 0) writing PORTx bit = 1 enables the internal pull‑up, writing 0 disables it
+
+
+ PINx — input/read register (and toggle on write):lit l'entrée (bouton)
+
+	- reading PINx returns the current logical level on the pins (1 = high, 0 = low)
+
+	- on AVR, writing a 1 to a PINx bit toggles the corresponding PORTx output bit (use with care)
+
+
+Example (your file addresses):
+
+0x04 = DDRB (set direction)
+0x05 = PORTB (drive outputs / enable pull‑ups)
+0x03 = PINB (read pin state)
+
+
+RJMP = relative jump (offset from current PC). Small (2 bytes), fast (2 cycles), range ±2048 words (±4096 bytes).
+JMP = absolute jump (full program address). Larger (4 bytes), a bit slower (3 cycles), can reach anywhere in flash.
+
+IN = LOAD I/O like DDRB, PORTB ....
+LDI = LOAD a value .

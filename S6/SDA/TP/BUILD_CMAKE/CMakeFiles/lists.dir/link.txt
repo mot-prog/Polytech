@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,--dependency-file=CMakeFiles/lists.dir/link.d CMakeFiles/lists.dir/lists.c.o -o lists

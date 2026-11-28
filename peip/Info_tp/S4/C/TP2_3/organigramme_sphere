@@ -1,0 +1,59 @@
+digraph {
+	Titre [label="Exercice 1 comp: Calculatrice" shape=rectangle]
+	I [label="{Initialisation, Déclaration, Saisie | n1, n2 : entiers, op, arret : charactères, res : double}" shape=record]
+	instr [label=Instructions shape=rectangle]
+	affiche [label=Affichage shape=rectangle]
+	I1 [label="arret ← O" shape=rectangle]
+	while [label=tq shape=circle]
+	condW [label="arret = O" shape=diamond]
+	ask [label="Saisie n1, op et n2" shape=rectangle]
+	switch [label=Selon shape=circle]
+	expr [label=op shape=rectangle]
+	op1 [label="+" shape=diamond]
+	do1 [label="res ← n1 + n2" shape=rectangle]
+	op2 [label="-" shape=diamond]
+	do2 [label="res ← n1 - n2" shape=rectangle]
+	op3 [label="/" shape=diamond]
+	if [label=Si shape=circle]
+	cond [label="n2 = 0" shape=diamond]
+	do3 [label="Afficher \"division par zéro\"" shape=rectangle]
+	else [label="res ← n1/n2" shape=rectangle]
+	op4 [label="*" shape=diamond]
+	do4 [label="res ← n1 * n2" shape=rectangle]
+	sinon [label="Afficher \"Opérateur non reconnu\"" shape=rectangle]
+	while2 [label=tq shape=circle]
+	ask2 [label="Saisie arret" shape=rectangle]
+	condW2 [label="arret != O et arret != N" shape=diamond]
+	A1 [label="Afficher n1 op n2 = res" shape=rectangle]
+	RI [label="→" shape=circle]
+	R1 [label="→" shape=circle]
+	R2 [label="→" shape=circle]
+	Titre -> RI
+	RI -> I
+	RI -> instr
+	RI -> affiche
+	I -> R1
+	R1 -> I1
+	instr -> while
+	while -> condW
+	while -> R2
+	R2 -> ask
+	R2 -> switch
+	switch -> expr
+	switch -> op1
+	op1 -> do1
+	switch -> op2
+	op2 -> do2
+	switch -> op3
+	switch -> op4
+	op4 -> do4
+	switch -> sinon
+	op3 -> if
+	if -> cond
+	if -> do3
+	if -> else
+	R2 -> while2
+	while2 -> ask2
+	while2 -> condW2
+	affiche -> A1
+}

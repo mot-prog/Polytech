@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Moïse Terrier" />
+  <meta name="dcterms.date" content="2025-11-22" />
+  <title>CR automat tp1</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  
+  
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">CR automat tp1</h1>
+<p class="author">Moïse Terrier</p>
+<p class="date">2025-11-22</p>
+</header>
+<h1 id="cuve_speedgoat">Cuve_Speedgoat</h1>
+<p>Soit une cuve de volume <span class="math inline">\(V\)</span>. Un
+débit <span class="math inline">\(Q_e\)</span> sort d’une source
+d’entrée d’eau coulant dans cette cuve. Soit <span
+class="math inline">\(h\)</span> la hauteur de l’eau dans cette cuve.
+<span class="math inline">\(Q_s\)</span> est le débit de sortie, <span
+class="math inline">\(S\)</span> la section de sortie et <span
+class="math inline">\(P_0\)</span> la pression sur la section <span
+class="math inline">\(S\)</span>.</p>
+<p>On sait que <span class="math display">\[\begin{equation*}
+Q_e(t) - Q_s(t) = \frac{dV}{dt} = S \cdot \frac{dh(t)}{dt}
+\end{equation*}\]</span></p>
+<p>D’où l’expression du débit de sortie : <span
+class="math display">\[\begin{equation}
+Q_s(t) = \frac{P_0-0}{R_v} = \frac{\rho g h(t)}{R_v}.
+\end{equation}\]</span> Avec <span class="math inline">\(\rho\)</span>
+la masse volumique de l’eau, <span class="math inline">\(g\)</span>
+l’accélération de la pesanteur, et <span
+class="math inline">\(R_v\)</span> la résistance hydraulique.</p>
+<p>En substituant <span class="math inline">\(Q_s(t)\)</span> dans la
+première équation, on obtient l’équation différentielle décrivant
+l’évolution de la hauteur <span class="math inline">\(h\)</span>: <span
+class="math display">\[\begin{equation*}
+S \frac{dh(t)}{dt} + \frac{\rho g h(t)}{R_v} = Q_e(t)
+\end{equation*}\]</span></p>
+<p>En passant en Laplacien (transformée de Laplace), et en notant <span
+class="math inline">\(H(p)\)</span> et <span
+class="math inline">\(Q_e(p)\)</span> les transformées de Laplace de
+<span class="math inline">\(h(t)\)</span> et <span
+class="math inline">\(Q_e(t)\)</span> (en supposant les conditions
+initiales nulles), on obtient la fonction de transfert <span
+class="math inline">\(W(p)\)</span>: <span
+class="math display">\[\begin{equation*}
+W(p) = \frac{H(p)}{Q_e(p)} = \frac{R_v}{R_v S p + \rho g}
+\end{equation*}\]</span></p>
+<p>Cette fonction de transfert peut être mise sous la forme canonique
+d’un système du premier ordre : <span
+class="math display">\[\begin{equation}
+W(p) = \frac{R_v / \rho g}{\frac{R_v S}{\rho g} p + 1} = \frac{K}{T p +
+1}
+\end{equation}\]</span> Où <span class="math inline">\(K =
+\frac{R_v}{\rho g}\)</span> est le gain statique et <span
+class="math inline">\(T = \frac{R_v S}{\rho g}\)</span> est la constante
+de temps du système.</p>
+<p>On a : <span class="math display">\[
+S(p) = H(p)U(p) = \frac{KU}{p(1 + Tp)}
+\]</span> Décomposition en éléments simples : <span
+class="math display">\[
+S(p) = \frac{a_1}{p} + \frac{a_2}{1+Tp}
+\]</span></p>
+<p>Avec <span class="math inline">\(a_1 = KU\)</span> et <span
+class="math inline">\(a_2 = -KUT\)</span>.</p>
+<p>On obtient : <span class="math display">\[
+S(p) = \frac{KU}{p} - \frac{KUT}{1+Tp}
+\]</span></p>
+<p>On passe à la transformée inverse : <span
+class="math display">\[\begin{equation}
+S(t) = KU - KUe^{-\frac{t}{T}} = KU[1-e^{-\frac{t}{T}}]
+\end{equation}\]</span></p>
+<p><strong>Si <span class="math inline">\(t \gg T\)</span> :</strong>
+<span class="math inline">\(S(t) \approx KU\)</span></p>
+<p><strong>Si <span class="math inline">\(t = T\)</span> :</strong>
+<span class="math inline">\(S(t) = KU[1-e^{-1}] \approx 0.63 \cdot
+KU\)</span></p>
+<p><u>Pour trouver le gain k :</u> On prend un t assez grand pour être
+en régime stationnaire, puis <span class="math inline">\(K = \lim_(t \to
++\infty) \frac{S(t)}{U}\)</span> On retrouve par simulation <span
+class="math inline">\(K \approx 4.3\)</span></p>
+<p><u>Pour trouver <span class="math inline">\(\tau\)</span> (le temps
+caractéristique) :</u> On sait que <span class="math inline">\(S(\tau) =
+K*U*[1 -e^{-1}] = 0.63*K*U\)</span> soit $63,% $ de <span
+class="math inline">\(K*U\)</span> <span class="math inline">\(\implies
+\tau\)</span></p>
+<p><strong>Etudes des zéros et pôles</strong> <img src="./Pole0.png"
+alt="test" /> <span class="math inline">\(\implies\)</span> Un unique
+pôle : <span class="math inline">\(- 0.0106\)</span> . <span
+class="math inline">\(\implies\)</span> Aucun zéro car le numérateur est
+constant <span class="math inline">\((K)\)</span>.</p>
+<p><u> Le systèmes est-il en boucle ouverte ?</u> Le système est en
+<strong>boucle ouverte</strong> car <strong>aucune mesure de la sortie
+n’est utilisée pour corriger l’entrée</strong>. Certe le diagramme
+schéma-blocs présente un capteur de hauteur mais il n’a pas été utilisé
+pour l’instant.</p>
+<p><strong>Diagramme fréquentiel (diagramme de Bode)</strong> <img
+src="./Bode_diagram.png" alt="image" /> Système stable</p>
+<p><strong><u> Détermination de l’intervalle des valeurs du régulateur
+Kp :</u></strong></p>
+<p><img src="./Schema_block.png"
+alt="Schéma bloc du système automatique à boucle fermé" /> (résolution
+sur feuille) <u>D’après le critère de Routh :</u> le système de <span
+class="math inline">\(1^{er}\)</span> ordre est stable si $ k &gt; 0$ et
+<span class="math inline">\(\frac{\tau}{k} &gt; 0\)</span></p>
+<p>Essayons de simuler avec un <span class="math inline">\(k\)</span>
+négatif (ici <span class="math inline">\(k = -1\)</span>) pour voir si
+le systèmes est instable :</p>
+<p><img src="./instable.png" /></p>
+<p><u>Validation de l’intervalle de <span
+class="math inline">\(k\)</span> avec trois valeurs différentes sur le
+diagramme de Nyquist</u> <img src="./Nyquist_diagram.png" /> <span
+style="color: orange;"><span class="math inline">\(k=5\)</span></span>
+<span class="math inline">\(\quad\)</span> <span
+style="color: purple;"><span class="math inline">\(k=10\)</span></span>
+<span class="math inline">\(\quad\)</span><span
+style="color: lightgreen;"><span
+class="math inline">\(k=15\)</span></span></p>
+<p>Il faut régler le PID en P (proportionnel) puis on le met à une
+valeur de 1: Cela donne pour 3 valeurs de <span
+class="math inline">\(k\)</span> :</p>
+<p><u><span class="math inline">\(k=1\)</span></u> <img src="./k1.png"
+alt="image" /></p>
+<p><u><span class="math inline">\(k=20\)</span></u> <img src="./k20.png"
+alt="image" /></p>
+<p><u><span class="math inline">\(k=100\)</span></u> <img
+src="./k100.png" alt="image" /></p>
+<p><u>Rq :</u> Plus on augmente <span class="math inline">\(k\)</span>,
+plus on atteint la consigne rapidement et précisément. Néanmoins,
+l’erreur est conservée et on atteint la consigne plus rapidement.</p>
+<p>Or, comment peut-on savoir les valeurs limites de débit que la pompe
+peut emmagasiner. En effet si on suit le schéma suivant (<span
+class="math inline">\(k = 100\)</span>) on atteint la consigne quasiment
+instantanément. En pratique, la pompe ne pourrait pas supporter de tels
+débits. Pour cela, on utilise le critère de Routh.</p>
+<p>Avec $k = $ On simule :</p>
+<p><img src="./simulink.png" /></p>
+<p>Ensuite, on implémente notre <span class="math inline">\(k\)</span>
+dans le simulink et on lance la simulation :</p>
+<p><img src="./perturbation.png" /></p>
+<p>Initialement, les vannes V2 et V3 sont fermés et la vanne V1 est
+ouverte. On observe comme précédemment une courbe croissante se
+stabilisant à la consigne. Puis on ouvre V2 et V3 et on ferme V1. On
+remarque une “bosse” car le niveau dans la cuve 1 augmente légèrement
+car V1 a été fermé avant l’ouverture de V3. Puis la courbe se stabilise
+sur la consigne.</p>
+<p>On applique maintenant un retard :</p>
+<p><img src="./retard_et_2nd_ordre.png" /></p>
+<p><u><span class="math inline">\(\underline{1^{ere}}\)</span> partie
+:</u></p>
+<p>Comme on peut le voir, le retard applique une courbure sinusoïdale ce
+qui s’explique. Quand le retour indique qu’il faut remplir, le retard
+fait qu’on a une courbe descendante. Et vis versa quand le retour
+indique qu’il faut arrêter de remplir.</p>
+<p><u><span class="math inline">\(\underline{2^{eme}}\)</span> partie
+:</u></p>
+<p>On ouvre la vanne centrale, on ferme V1 et on ouvre V2. La deuxième
+cuve se remplit, on a un signal sinusoïdal. Ce signale est différent,
+car il y a de nombreuses perturbations comme la longueur supplémentaire
+ou la différence de débit entre V1 et V2. A la fin on enlève le retard
+et la courbe redevient constante à environ 10% de la consigne.</p>
+<p>On utilise maintenant un <strong>PI</strong> :</p>
+<p><img src="./PID.png" /></p>
+<p><u><span class="math inline">\(\underline{1^{ere}}\)</span> partie
+:</u></p>
+<p>On remarque que l’erreur est presque nulle et que la consigne est
+atteinte parfaitement.</p>
+<p><u><span class="math inline">\(\underline{2^{eme}}\)</span> partie
+:</u></p>
+<p>On ouvre V2, ferme V1 et ouvre V3, cela baisse la hauteur, lors de
+l’ouverture ce qui est parfaitement normal. Mais contrairement à avant,
+le deuxième ordre est aussi très proche de la consigne avec une erreur
+proche de 0.</p>
+<p><u><span class="math inline">\(\underline{3^{eme}}\)</span> partie
+:</u></p>
+<p>On applique un retard. On obtient le même résultat qu’avant mais
+cette fois ci centrée sur la consigne.</p>
+</body>
+</html>

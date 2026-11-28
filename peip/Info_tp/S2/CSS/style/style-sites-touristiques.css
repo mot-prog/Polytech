@@ -1,0 +1,38 @@
+html {
+  background-color : white;
+}
+body {
+  background-color: #BDBDBD;
+  color : #212121;
+  width: : 1000px;
+}
+
+section {
+  background-color : #B3E5FC;
+  width: 80%;
+}
+
+h1, h2 {
+  color : #FFFFFF;
+  background-color: #0288D1;
+}
+
+header {
+  color : #757575;
+}
+
+p, header {
+  background-color : #FFFFFF;
+  width: 80%;
+}
+
+}
+strong {
+  color : #4CAF50;
+  width: 300px;
+img{
+  width: 550px;
+}
+figure{
+    width: 550px;
+  }

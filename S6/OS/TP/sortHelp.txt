@@ -1,0 +1,88 @@
+Utilisation : sort [OPTION]... [FICHIER]...
+         ou : sort [OPTION]... --files0-from=F
+Afficher la concaténation triée de tous les FICHIERs sur la sortie standard.
+
+Sans FICHIER ou quand FICHIER est -, lire l'entrée standard.
+
+Les arguments obligatoires pour les options longues le sont aussi pour les
+options courtes.
+Options de tri :
+
+  -b, --ignore-leading-blanks  ignorer les blancs d'en-tête
+  -d, --dictionary-order      ne considérer que les blancs et les caractères
+                                alphanumériques
+  -f, --ignore-case           transformer les minuscules en majuscules
+  -g, --general-numeric-sort  comparer selon la valeur numérique générale
+  -i, --ignore-nonprinting    ne considérer que les caractères affichables
+  -M, --month-sort            comparer (inconnu) < « JANV. » < ... < « DÉC. »
+  -h, --human-numeric-sort    comparer des chiffres lisibles (par exemple 2K 1G)
+  -n, --numeric-sort          comparer selon une valeur numérique de type chaîne
+  -R, --random-sort           mélanger, mais groupe les clés identiques.
+                                Voir shuf(1)
+      --random-source=FICHIER  obtenir des octets aléatoires de FICHIER
+  -r, --reverse               inverser le résultat des comparaisons
+      --sort=MOT             trier selon MOT :
+                                general-numeric -g, human-numeric -h, month -M,
+                                numeric -n, random -R ou version -V
+  -V, --version-sort          tri naturel des numéros (de version) contenus dans
+                                le texte
+
+Autres Options :
+
+      --batch-size=NMERGE   fusionner au plus NMERGE entrées à la fois ;
+                              pour plus, employez des fichiers temporaires
+  -c, --check, --check=diagnose-first  vérifier le tri de l'entrée, sans trier
+  -C, --check=quiet, --check=silent  comme -c, mais ne pas afficher la première
+                                     ligne erronée
+      --compress-program=PROG  compresser les temporaires avec PROG et les
+                               décompresser avec PROG -d
+      --debug               annoter la partie de la ligne à trier et avertir en
+                              cas d'utilisation étrange sur la sortie d'erreur
+      --files0-from=F       lire en entrée des fichiers indiqués par des noms
+                              terminés par NUL dans le fichier F.
+                              Si F est -, lire les noms depuis l'entrée standard
+  -k, --key=DÉF_CLEF        trier suivant une clef, DÉF_CLEF indique l'emplacement
+                              et le type
+  -m, --merge               fusionner des fichiers déjà triés ; ne pas trier
+  -o, --output=FICHIER      écrire le résultat dans FICHIER au lieu de la sortie
+                              standard
+  -s, --stable              stabiliser le tri en désactivant la comparaison en
+                              dernier recours
+  -S, --buffer-size=TAILLE    utiliser TAILLE pour le tampon mémoire principal
+  -t, --field-separator=SEP      utiliser SEP au lieu de non blanc pour les
+                                   transitions d'espace
+  -T, --temporary-directory=RÉP  utiliser RÉP pour les fichiers temporaires, non
+                                   pas $TMPDIR ou /tmp ; plusieurs options
+                                   indiquent plusieurs répertoires
+      --parallel=N               exécuter N tris en parallèle
+  -u, --unique                   avec -c, vérifier l'ordonnancement strict ;
+                                   sans -c, n'afficher que la première d'une
+                                   passe équivalente
+  -z, --zero-terminated     le délimiteur de lignes est l'octet NUL, pas le
+                              saut de ligne
+      --help        afficher l'aide et quitter
+      --version     afficher des informations de version et quitter
+
+DÉF_CLEF est F[.C][OPTS][,F[.C][OPTS]] pour les positions de début et fin,
+où F est un numéro de champ et C une position du caractère dans le champ ;
+chacun a pour origine 1. La position d'arrêt est, par défaut, la fin de ligne.
+Si ni -t ni -b ne sont actifs, les caractères d'un champ sont comptés
+depuis le début de l'espace précédant.
+OPTS se compose d'une option de tri d'une ou plusieurs lettres simples
+[bdfgiMhnRrV], laquelle écrase l'ordonnancement global pour cette clef.
+Si aucune clef n'est donnée, la ligne entière est utilisée comme clef.
+Utilisez --debug pour diagnostiquer une utilisation incorrecte de la clef.
+
+TAILLE peut être suivi d'un des suffixes multiplicatifs suivants :
+% 1 % de mémoire, b 1, k 1024 (par défaut) et ainsi de suite pour
+M, G, T, P, E, Z et Y.
+
+*** Attention ***
+Les paramètres régionaux (locale) utilisés dans l'environnement
+affectent l'ordre de tri. Utilisez LC_ALL=C pour trier selon un
+ordre traditionnel qui utilise la valeur native des octets.
+
+Aide en ligne de GNU coreutils : <https://www.gnu.org/software/coreutils/>
+Signalez les problèmes de traduction à : <traduc@traduc.org>
+Documentation complète <https://www.gnu.org/software/coreutils/sort>
+ou disponible localement via: info '(coreutils) sort invocation'

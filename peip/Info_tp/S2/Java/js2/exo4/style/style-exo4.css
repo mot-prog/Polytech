@@ -1,0 +1,50 @@
+
+#doc {
+    margin-left : 100Px;;
+}
+
+#doc * {
+        vertical-align : middle;    
+}
+input {
+    text-align : right;
+    width : 100px;    
+}
+
+input, span.unite {
+    font-size : 24px;
+    vertical-align : middle;
+}
+/*#buttons button {
+    margin : 3px;
+    color : #fffb04;
+    background-color : #ff0000;
+    border : none;
+    padding: 3px 5px;
+    
+    transition: color 1s;
+    transition: background-color 0.5s;
+}
+
+#buttons button:hover {
+    color : rgb(255, 255, 255);
+    background-color : #00d9ff;
+}*/
+
+#doc>div {
+    display : inline-block;
+}
+
+span.unite {
+    color: #555555;
+    font-family: sans-serif;
+    margin-left : 3px;
+}
+div#doc div{
+    max-height: 35px;
+    max-width: 108px;
+    font-size: 50px;
+    color: red;
+    position: relative;
+    bottom: 21px
+}
